@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Trip - TripNest</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(120deg,#00b4db,white);
+      padding:40px 20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:750px;
+    }
+
+    .trip-card{
+      background:white;
+      border-radius:10px;
+      padding:40px;
+      box-shadow:0 12px 35px rgba(0,180,219,0.25);
+      border:1px solid #dbeafe;
+      animation:fadeIn 0.6s ease;
+    }
+
+    .trip-card h1{
+      text-align:center;
+      color:#0f172a;
+      font-size:34px;
+      margin-bottom:10px;
+    }
+
+    .trip-card p{
+      text-align:center;
+      color:#475569;
+      margin-bottom:35px;
+      font-size:15px;
+    }
+
+    .form-group{
+      margin-bottom:24px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      color:#0f172a;
+      font-weight:600;
+    }
+
+    input,
+    textarea{
+      width:100%;
+      padding:15px;
+      border-radius:14px;
+      border:1px solid #cbd5e1;
+      background:#f8fafc;
+      font-size:15px;
+      transition:0.3s ease;
+      outline:none;
+    }
+
+    input:focus,
+    textarea:focus{
+      border-color:#00b4db;
+      background:white;
+      box-shadow:0 0 0 4px rgba(0,180,219,0.15);
+    }
+
+    textarea{
+      min-height:120px;
+      resize:none;
+    }
+
+    .date-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    .upload-box{
+      border:2px dashed #7dd3fc;
+      border-radius:16px;
+      padding:35px;
+      text-align:center;
+      background:#f0f9ff;
+      transition:0.3s ease;
+      cursor:pointer;
+    }
+
+    .upload-box:hover{
+      background:#e0f7ff;
+      border-color:#00b4db;
+    }
+
+    .upload-box input{
+      display:none;
+    }
+
+    .upload-text{
+      color:#0284c7;
+      font-weight:500;
+    }
+
+    .btn{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:16px;
+      background:linear-gradient(120deg,#00b4db,#0083b0);
+      color:white;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s ease;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 10px 25px rgba(0,180,219,0.35);
+    }
+
+    .preview{
+      margin-top:30px;
+      padding:22px;
+      border-radius:18px;
+      background:#f0f9ff;
+      border-left:5px solid #00b4db;
+      display:none;
+      word-wrap:break-word;
+    }
+
+    .preview h3{
+      color:#0f172a;
+      margin-bottom:12px;
+    }
+
+    .preview p{
+      text-align:left;
+      margin-bottom:8px;
+      color:#334155;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(15px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE WITHOUT CHANGING STRUCTURE */
+
+    @media(max-width:768px){
+      body{
+        align-items:flex-start;
+        padding:25px 15px;
+      }
+
+      .trip-card{
+        padding:28px;
+      }
+
+      .trip-card h1{
+        font-size:28px;
+      }
+
+      .trip-card p{
+        font-size:14px;
+        margin-bottom:28px;
+      }
+
+      .date-grid{
+        grid-template-columns:1fr;
+        gap:0;
+      }
+
+      .upload-box{
+        padding:28px 18px;
+      }
+    }
+
+    @media(max-width:480px){
+      body{
+        padding:18px 10px;
+      }
+
+      .trip-card{
+        padding:22px 16px;
+        border-radius:14px;
+      }
+
+      .trip-card h1{
+        font-size:24px;
+      }
+
+      .trip-card p{
+        font-size:13px;
+        line-height:1.6;
+      }
+
+      label{
+        font-size:14px;
+      }
+
+      input,
+      textarea{
+        padding:13px;
+        font-size:14px;
+      }
+
+      .upload-text{
+        font-size:14px;
+      }
+
+      .btn{
+        padding:14px;
+        font-size:15px;
+      }
+
+      .preview{
+        padding:16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="trip-card">
+
+      <h1>✈️ Create Your Trip</h1>
+
+      <p>
+        Organize your dream vacation with destinations, schedules, and unforgettable memories.
+      </p>
+
+      <form id="tripForm">
+
+        <div class="form-group">
+
+          <label>Trip Name</label>
+
+          <input
+            type="text"
+            id="tripName"
+            placeholder="e.g. Goa Beach Vacation"
+            required
+          />
+
+        </div>
+
+        <div class="date-grid">
+
+          <div class="form-group">
+
+            <label>Start Date</label>
+
+            <input type="date" id="startDate" required />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>End Date</label>
+
+            <input type="date" id="endDate" required />
+
+          </div>
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Trip Description</label>
+
+          <textarea
+            id="tripDescription"
+            placeholder="Describe your trip plan, destinations, activities, and travel goals..."
+          ></textarea>
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Cover Photo (Optional)</label>
+
+          <label class="upload-box">
+
+            <input type="file" accept="image/*"/>
+
+            <div class="upload-text">
+              📸 Click to Upload Travel Cover Photo
+            </div>
+
+          </label>
+
+        </div>
+
+        <button type="submit" class="btn">
+          Save Trip
+        </button>
+
+      </form>
+
+      <div class="preview" id="previewBox">
+
+        <h3>📍 Trip Preview</h3>
+
+        <p>
+          <strong>Trip:</strong>
+          <span id="previewName"></span>
+        </p>
+
+        <p>
+          <strong>Dates:</strong>
+          <span id="previewDates"></span>
+        </p>
+
+        <p>
+          <strong>Description:</strong>
+          <span id="previewDesc"></span>
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    const form = document.getElementById("tripForm");
+
+    form.addEventListener("submit", function(e){
+
+      e.preventDefault();
+
+      const name = document.getElementById("tripName").value;
+      const start = document.getElementById("startDate").value;
+      const end = document.getElementById("endDate").value;
+      const desc = document.getElementById("tripDescription").value;
+
+      document.getElementById("previewName").innerText = name;
+      document.getElementById("previewDates").innerText = `${start} → ${end}`;
+      document.getElementById("previewDesc").innerText = desc;
+
+      document.getElementById("previewBox").style.display = "block";
+
+      alert("✅ Trip Created Successfully!");
+
+    });
+  </script>
+
+</body>
+</html>

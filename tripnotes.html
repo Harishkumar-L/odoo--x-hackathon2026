@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trip Notes - TripNest</title>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:linear-gradient(120deg,#00b4db,white);
+      padding:40px 20px;
+    }
+
+    .container{
+      max-width:900px;
+      margin:auto;
+    }
+
+    /* HEADER */
+
+    .header{
+      text-align:center;
+      margin-bottom:25px;
+    }
+
+    .header h1{
+      font-size:40px;
+      color:#0f172a;
+    }
+
+    .header p{
+      color:#475569;
+      margin-top:8px;
+    }
+
+    /* INPUT BOX */
+
+    .note-box{
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      margin-bottom:20px;
+    }
+
+    textarea{
+      width:100%;
+      height:100px;
+      padding:12px;
+      border-radius:10px;
+      border:1px solid #cbd5e1;
+      outline:none;
+      resize:none;
+      font-size:14px;
+    }
+
+    textarea:focus{
+      border-color:#00b4db;
+      box-shadow:0 0 0 3px rgba(0,180,219,0.15);
+    }
+
+    .add-btn{
+      margin-top:10px;
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:12px;
+      background:linear-gradient(120deg,#00b4db,#0083b0);
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    /* NOTES LIST */
+
+    .notes{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+
+    .note{
+      background:white;
+      padding:18px;
+      border-radius:10px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      animation:fadeIn 0.3s ease;
+    }
+
+    .note-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:10px;
+    }
+
+    .timestamp{
+      font-size:12px;
+      color:#64748b;
+    }
+
+    .actions button{
+      border:none;
+      cursor:pointer;
+      margin-left:8px;
+      padding:6px 10px;
+      border-radius:10px;
+      font-size:12px;
+      font-weight:600;
+    }
+
+    .edit{
+      background:#dbeafe;
+      color:#2563eb;
+    }
+
+    .delete{
+      background:#fee2e2;
+      color:#dc2626;
+    }
+
+    .note-text{
+      font-size:14px;
+      color:#334155;
+      line-height:1.6;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(10px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <h1>📒 Trip Notes</h1>
+      <p>Save reminders, hotel details, and travel notes easily</p>
+    </div>
+
+    <!-- ADD NOTE -->
+    <div class="note-box">
+
+      <textarea id="noteInput" placeholder="Write your trip note..."></textarea>
+
+      <button class="add-btn" onclick="addNote()">
+        ➕ Add Note
+      </button>
+
+    </div>
+
+    <!-- NOTES LIST -->
+    <div class="notes" id="notesList">
+
+      <!-- SAMPLE NOTE -->
+      <div class="note">
+
+        <div class="note-header">
+
+          <div class="timestamp">🕒 10 May 2026, 10:30 AM</div>
+
+          <div class="actions">
+
+            <button class="edit" onclick="editNote(this)">Edit</button>
+            <button class="delete" onclick="deleteNote(this)">Delete</button>
+
+          </div>
+
+        </div>
+
+        <div class="note-text">
+          Hotel check-in at 2 PM. Carry passport and booking confirmation.
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function getTime(){
+      return new Date().toLocaleString();
+    }
+
+    function addNote(){
+
+      let input = document.getElementById("noteInput");
+      if(input.value.trim() === "") return;
+
+      let list = document.getElementById("notesList");
+
+      let div = document.createElement("div");
+      div.className = "note";
+
+      div.innerHTML = `
+        <div class="note-header">
+          <div class="timestamp">🕒 ${getTime()}</div>
+          <div class="actions">
+            <button class="edit" onclick="editNote(this)">Edit</button>
+            <button class="delete" onclick="deleteNote(this)">Delete</button>
+          </div>
+        </div>
+        <div class="note-text">${input.value}</div>
+      `;
+
+      list.prepend(div);
+      input.value = "";
+    }
+
+    function deleteNote(btn){
+      btn.closest(".note").remove();
+    }
+
+    function editNote(btn){
+      let note = btn.closest(".note");
+      let text = note.querySelector(".note-text");
+
+      let newText = prompt("Edit your note:", text.innerText);
+      if(newText !== null){
+        text.innerText = newText;
+      }
+    }
+
+  </script>
+
+</body>
+</html>

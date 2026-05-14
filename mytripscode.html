@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Trips - TripNest</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background: linear-gradient(120deg, #00b4db, white);
+      padding:40px 20px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    /* Header */
+
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:40px;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .header h1{
+      color:#0f172a;
+      font-size:38px;
+      font-weight:700;
+    }
+
+    .header p{
+      color:#334155;
+      margin-top:6px;
+    }
+
+    .create-btn{
+      background:linear-gradient(120deg,#00b4db,#0083b0);
+      color:white;
+      padding:14px 24px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:15px;
+      font-weight:600;
+      transition:0.3s ease;
+      box-shadow:0 8px 20px rgba(0,180,219,0.25);
+    }
+
+    .create-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 0 20px #00b4db;
+    }
+
+    /* Trip Grid */
+
+    .trip-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:28px;
+    }
+
+    /* Trip Card */
+
+    .trip-card{
+      background:white;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      transition:0.3s ease;
+      animation:fadeIn 0.5s ease;
+    }
+
+    .trip-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 15px 35px rgba(0,0,0,0.12);
+    }
+
+    .trip-image{
+      height:200px;
+      background-size:cover;
+      background-position:center;
+      position:relative;
+    }
+
+    .trip-overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,0.6),transparent);
+    }
+
+    .trip-content{
+      padding:24px;
+    }
+
+    .trip-title{
+      font-size:24px;
+      font-weight:700;
+      color:#0f172a;
+      margin-bottom:10px;
+    }
+
+    .trip-info{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#475569;
+      margin-bottom:12px;
+      font-size:14px;
+      flex-wrap:wrap;
+    }
+
+    .trip-info i{
+      color:#00b4db;
+    }
+
+    .destination-box{
+      background:#f0f9ff;
+      color:#0284c7;
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:12px;
+      font-size:13px;
+      font-weight:600;
+      margin-bottom:20px;
+    }
+
+    /* Buttons */
+
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      flex:1;
+      padding:12px;
+      border:none;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      transition:0.3s ease;
+      font-size:14px;
+      min-width:80px;
+    }
+
+    .view-btn{
+      background:#e0f2fe;
+      color:#0284c7;
+    }
+
+    .edit-btn{
+      background:#dbeafe;
+      color:#2563eb;
+    }
+
+    .delete-btn{
+      background:#fee2e2;
+      color:#dc2626;
+    }
+
+    .btn:hover{
+      transform:scale(1.03);
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width:1024px){
+
+      .trip-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+    }
+
+    @media (max-width:768px){
+
+      body{
+        padding:25px 15px;
+      }
+
+      .header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+      }
+
+      .header h1{
+        font-size:30px;
+      }
+
+      .create-btn{
+        width:100%;
+      }
+
+      .trip-grid{
+        grid-template-columns:1fr;
+      }
+
+      .trip-title{
+        font-size:22px;
+      }
+
+    }
+
+    @media (max-width:480px){
+
+      body{
+        padding:20px 10px;
+      }
+
+      .header h1{
+        font-size:26px;
+      }
+
+      .header p{
+        font-size:14px;
+      }
+
+      .trip-image{
+        height:160px;
+      }
+
+      .trip-content{
+        padding:18px;
+      }
+
+      .actions{
+        flex-direction:column;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+      <div>
+        <h1>✈️ My Trips</h1>
+        <p>Manage your upcoming and past travel adventures.</p>
+      </div>
+
+      <button class="create-btn" onclick="window.location.href='//127.0.0.1:5500/cityserch.html'">
+        + Create New Trip
+      </button>
+
+    </div>
+
+    <!-- Trip Cards -->
+
+    <div class="trip-grid">
+
+      <!-- Card 1 -->
+
+      <div class="trip-card">
+
+        <div class="trip-image"
+        style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');">
+
+          <div class="trip-overlay"></div>
+
+        </div>
+
+        <div class="trip-content">
+
+          <div class="trip-title">
+            Goa Beach Escape
+          </div>
+
+          <div class="trip-info">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>12 Jun 2026 - 18 Jun 2026</span>
+          </div>
+
+          <div class="destination-box">
+            🌍 4 Destinations
+          </div>
+
+          <div class="actions">
+
+            <button class="btn view-btn">
+              View
+            </button>
+
+            <button class="btn edit-btn">
+              Edit
+            </button>
+
+            <button class="btn delete-btn">
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Card 2 -->
+
+      <div class="trip-card">
+
+        <div class="trip-image"
+        style="background-image:url('https://images.unsplash.com/photo-1526772662000-3f88f10405ff');">
+
+          <div class="trip-overlay"></div>
+
+        </div>
+
+        <div class="trip-content">
+
+          <div class="trip-title">
+            Kerala Backwaters
+          </div>
+
+          <div class="trip-info">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>03 Jul 2026 - 10 Jul 2026</span>
+          </div>
+
+          <div class="destination-box">
+            🌍 5 Destinations
+          </div>
+
+          <div class="actions">
+
+            <button class="btn view-btn">
+              View
+            </button>
+
+            <button class="btn edit-btn">
+              Edit
+            </button>
+
+            <button class="btn delete-btn">
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Card 3 -->
+
+      <div class="trip-card">
+
+        <div class="trip-image"
+        style="background-image:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c');">
+
+          <div class="trip-overlay"></div>
+
+        </div>
+
+        <div class="trip-content">
+
+          <div class="trip-title">
+            Dubai Luxury Tour
+          </div>
+
+          <div class="trip-info">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>20 Aug 2026 - 28 Aug 2026</span>
+          </div>
+
+          <div class="destination-box">
+            🌍 6 Destinations
+          </div>
+
+          <div class="actions">
+
+            <button class="btn view-btn">
+              View
+            </button>
+
+            <button class="btn edit-btn">
+              Edit
+            </button>
+
+            <button class="btn delete-btn">
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

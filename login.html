@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Travel App Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #00b4db, white);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .login-box {
+      background: white;
+      padding: 30px;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h2 {
+      color: #0083b0;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #0083b0;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #00b4db;
+      box-shadow: 0 0 20px #00b4db;
+      transform: scale(1.03);
+    }
+
+    .links a {
+      color: #0083b0;
+      text-decoration: none;
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-box">
+    <h2>Travel Planner</h2>
+    <p>Login to manage your personal travel plans</p>
+
+    <input type="email" id="email" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="login()">Login</button>
+
+    <div id="errorMsg" class="error"></div>
+
+    <div class="links">
+      <a href="#">Forgot Password?</a>
+      <a href="#">Don't have an account? Signup</a>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      let email = document.getElementById("email").value;
+      let password = document.getElementById("password").value;
+      let errorMsg = document.getElementById("errorMsg");
+
+      if (email === "" || password === "") {
+        errorMsg.style.color = "red";
+        errorMsg.innerHTML = "Please fill all fields";
+      }
+      else if (!email.includes("@")) {
+        errorMsg.style.color = "red";
+        errorMsg.innerHTML = "Please enter a valid email";
+      }
+      else if (password.length < 6) {
+        errorMsg.style.color = "red";
+        errorMsg.innerHTML = "Password must be at least 6 characters";
+      }
+      else {
+        errorMsg.style.color = "green";
+        errorMsg.innerHTML = "Login successful!";
+
+        setTimeout(function() {
+          window.location.href = "http://127.0.0.1:5500/home.html";
+        }, 1000);
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Activity Search - TripNest</title>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:linear-gradient(120deg,#00b4db,white);
+      min-height:100vh;
+      padding:40px 20px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    /* HEADER */
+    .header{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .header h1{
+      font-size:40px;
+      color:#0f172a;
+    }
+
+    .header p{
+      color:#475569;
+      margin-top:8px;
+    }
+
+    /* FILTER BOX */
+    .filter-box{
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      margin-bottom:30px;
+    }
+
+    .filters{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    select{
+      flex:1;
+      padding:14px;
+      border-radius:12px;
+      border:1px solid #cbd5e1;
+      font-size:14px;
+      outline:none;
+      cursor:pointer;
+    }
+
+    select:focus{
+      border-color:#00b4db;
+      box-shadow:0 0 0 3px rgba(0,180,219,0.15);
+    }
+
+    /* GRID */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    /* CARD */
+    .card{
+      background:white;
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .img{
+      height:180px;
+      background-size:cover;
+      background-position:center;
+    }
+
+    .content{
+      padding:20px;
+    }
+
+    .title{
+      font-size:20px;
+      font-weight:700;
+      color:#0f172a;
+      margin-bottom:8px;
+    }
+
+    .meta{
+      display:flex;
+      justify-content:space-between;
+      font-size:13px;
+      color:#475569;
+      margin-bottom:10px;
+    }
+
+    .meta i{
+      color:#00b4db;
+      margin-right:5px;
+    }
+
+    .desc{
+      font-size:14px;
+      color:#64748b;
+      line-height:1.6;
+      margin-bottom:15px;
+    }
+
+    /* BUTTONS */
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      flex:1;
+      padding:10px;
+      border:none;
+      border-radius:12px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .add{
+      background:linear-gradient(120deg,#00b4db,#0083b0);
+      color:white;
+    }
+
+    .remove{
+      background:#fee2e2;
+      color:#dc2626;
+    }
+
+    .btn:hover{
+      transform:scale(1.03);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <h1>🎯 Activity Search</h1>
+      <p>Browse and add exciting experiences to your trip</p>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-box">
+
+      <div class="filters">
+
+        <select>
+          <option>Filter by Type</option>
+          <option>Sightseeing</option>
+          <option>Adventure</option>
+          <option>Food Tour</option>
+          <option>Relaxation</option>
+        </select>
+
+        <select>
+          <option>Filter by Cost</option>
+          <option>Free</option>
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+        </select>
+
+        <select>
+          <option>Filter by Duration</option>
+          <option>1-2 Hours</option>
+          <option>Half Day</option>
+          <option>Full Day</option>
+        </select>
+
+      </div>
+
+    </div>
+
+    <!-- ACTIVITY CARDS -->
+    <div class="grid">
+
+      <!-- CARD 1 -->
+      <div class="card">
+
+        <div class="img"
+        style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');"></div>
+
+        <div class="content">
+
+          <div class="title">Beach Water Sports</div>
+
+          <div class="meta">
+            <span><i class="fa-solid fa-clock"></i> 2 hrs</span>
+            <span><i class="fa-solid fa-indian-rupee-sign"></i> 2500</span>
+          </div>
+
+          <div class="desc">
+            Enjoy jet skiing, banana rides, and parasailing at the beach.
+          </div>
+
+          <div class="actions">
+            <button class="btn add">+ Add</button>
+            <button class="btn remove">Remove</button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="card">
+
+        <div class="img"
+        style="background-image:url('https://images.unsplash.com/photo-1526772662000-3f88f10405ff');"></div>
+
+        <div class="content">
+
+          <div class="title">City Food Tour</div>
+
+          <div class="meta">
+            <span><i class="fa-solid fa-clock"></i> 4 hrs</span>
+            <span><i class="fa-solid fa-indian-rupee-sign"></i> 1800</span>
+          </div>
+
+          <div class="desc">
+            Taste famous street food and local cuisine with guided tours.
+          </div>
+
+          <div class="actions">
+            <button class="btn add">+ Add</button>
+            <button class="btn remove">Remove</button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="card">
+
+        <div class="img"
+        style="background-image:url('https://images.unsplash.com/photo-1518684079-3c830dcef090');"></div>
+
+        <div class="content">
+
+          <div class="title">Desert Safari</div>
+
+          <div class="meta">
+            <span><i class="fa-solid fa-clock"></i> 6 hrs</span>
+            <span><i class="fa-solid fa-indian-rupee-sign"></i> 4500</span>
+          </div>
+
+          <div class="desc">
+            Dune bashing, camel rides, and cultural desert shows.
+          </div>
+
+          <div class="actions">
+            <button class="btn add">+ Add</button>
+            <button class="btn remove">Remove</button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>City Search - TripNest</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:linear-gradient(120deg,#00b4db,white);
+      min-height:100vh;
+      padding:40px 20px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    /* Header */
+
+    .header{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    .header h1{
+      font-size:40px;
+      color:#0f172a;
+      margin-bottom:12px;
+    }
+
+    .header p{
+      color:#475569;
+      font-size:16px;
+    }
+
+    /* Search Section */
+
+    .search-section{
+      background:white;
+      padding:15px;
+      border-radius:10px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      margin-bottom:20px;
+    }
+
+    .search-bar{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+      margin-bottom:20px;
+    }
+
+    .search-input{
+      flex:1;
+      position:relative;
+    }
+
+    .search-input input{
+      width:100%;
+      padding:16px 18px 16px 50px;
+      border-radius:10px;
+      border:1px solid #cbd5e1;
+      outline:none;
+      font-size:15px;
+      transition:0.3s ease;
+    }
+
+    .search-input input:focus{
+      border-color:#00b4db;
+      box-shadow:0 0 0 4px rgba(0,180,219,0.15);
+    }
+
+    .search-input i{
+      position:absolute;
+      left:18px;
+      top:18px;
+      color:#0284c7;
+      font-size:18px;
+    }
+
+    .filter-select{
+      padding:15px 18px;
+      border-radius:14px;
+      border:1px solid #cbd5e1;
+      outline:none;
+      font-size:15px;
+      background:white;
+      min-width:220px;
+      cursor:pointer;
+    }
+
+    /* City Grid */
+
+    .city-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:25px;
+    }
+
+    /* City Card */
+
+    .city-card{
+      background:white;
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      transition:0.3s ease;
+      animation:fadeIn 0.5s ease;
+    }
+
+    .city-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 15px 35px rgba(0,0,0,0.12);
+    }
+
+    .city-image{
+      height:200px;
+      background-size:cover;
+      background-position:center;
+      position:relative;
+    }
+
+    .city-overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,0.5),transparent);
+    }
+
+    .city-content{
+      padding:24px;
+    }
+
+    .city-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:12px;
+    }
+
+    .city-name{
+      font-size:24px;
+      font-weight:700;
+      color:#0f172a;
+    }
+
+    .popularity{
+      background:#dbeafe;
+      color:#2563eb;
+      padding:8px 14px;
+      border-radius:12px;
+      font-size:12px;
+      font-weight:600;
+    }
+
+    .meta{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+      color:#475569;
+      font-size:14px;
+    }
+
+    .meta i{
+      color:#00b4db;
+      margin-right:5px;
+    }
+
+    .description{
+      color:#64748b;
+      line-height:1.7;
+      font-size:14px;
+      margin-bottom:22px;
+    }
+
+    .add-btn{
+      width:100%;
+      border:none;
+      padding:14px;
+      border-radius:14px;
+      background:linear-gradient(120deg,#00b4db,#0083b0);
+      color:white;
+      font-size:15px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s ease;
+    }
+
+    .add-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 10px 20px rgba(0,180,219,0.25);
+    }
+
+    /* Animation */
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(15px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* Responsive */
+
+    @media(max-width:768px){
+
+      .header h1{
+        font-size:32px;
+      }
+
+      .search-bar{
+        flex-direction:column;
+      }
+
+      .filter-select{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+      <h1>🌍 Discover Cities</h1>
+
+      <p>
+        Search and add amazing destinations to your travel itinerary.
+      </p>
+
+    </div>
+
+    <!-- Search Section -->
+
+    <div class="search-section">
+
+      <div class="search-bar">
+
+        <!-- Search Input -->
+
+        <div class="search-input">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input
+            type="text"
+            placeholder="Search cities..."
+          />
+
+        </div>
+
+        <!-- Filter -->
+
+        <select class="filter-select">
+
+          <option>Filter by Region</option>
+          <option>Asia</option>
+          <option>Europe</option>
+          <option>North America</option>
+          <option>South America</option>
+          <option>Africa</option>
+          <option>Australia</option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <!-- City Cards -->
+
+    <div class="city-grid">
+
+      <!-- Card 1 -->
+
+      <div class="city-card">
+
+        <div class="city-image"
+        style="background-image:url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da');">
+
+          <div class="city-overlay"></div>
+
+        </div>
+
+        <div class="city-content">
+
+          <div class="city-top">
+
+            <div class="city-name">
+              Paris
+            </div>
+
+            <div class="popularity">
+              ⭐ Popular
+            </div>
+
+          </div>
+
+          <div class="meta">
+
+            <div>
+              <i class="fa-solid fa-location-dot"></i>
+              France
+            </div>
+
+            <div>
+              <i class="fa-solid fa-wallet"></i>
+              Cost Index: High
+            </div>
+
+          </div>
+
+          <div class="description">
+            Explore romantic streets, iconic landmarks, and luxury experiences.
+          </div>
+
+          <button class="add-btn" onclick="window.location.href='//127.0.0.1:5500/code.tripscreen.html'">
+            + Add to Trip
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Card 2 -->
+
+      <div class="city-card">
+
+        <div class="city-image"
+        style="background-image:url('https://images.unsplash.com/photo-1548013146-72479768bada');">
+
+          <div class="city-overlay"></div>
+
+        </div>
+
+        <div class="city-content">
+
+          <div class="city-top">
+
+            <div class="city-name">
+              Tokyo
+            </div>
+
+            <div class="popularity">
+              🔥 Trending
+            </div>
+
+          </div>
+
+          <div class="meta">
+
+            <div>
+              <i class="fa-solid fa-location-dot"></i>
+              Japan
+            </div>
+
+            <div>
+              <i class="fa-solid fa-wallet"></i>
+              Cost Index: Medium
+            </div>
+
+          </div>
+
+          <div class="description">
+            Experience futuristic technology, anime culture, and vibrant nightlife.
+          </div>
+
+          <button class="add-btn" onclick="window.location.href='//127.0.0.1:5500/code.tripscreen.html'">
+            + Add to Trip
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Card 3 -->
+
+      <div class="city-card">
+
+        <div class="city-image"
+        style="background-image:url('https://images.unsplash.com/photo-1518684079-3c830dcef090');">
+
+          <div class="city-overlay"></div>
+
+        </div>
+
+        <div class="city-content">
+
+          <div class="city-top">
+
+            <div class="city-name">
+              Dubai
+            </div>
+
+            <div class="popularity">
+              ✨ Luxury
+            </div>
+
+          </div>
+
+          <div class="meta">
+
+            <div>
+              <i class="fa-solid fa-location-dot"></i>
+              UAE
+            </div>
+
+            <div>
+              <i class="fa-solid fa-wallet"></i>
+              Cost Index: High
+            </div>
+
+          </div>
+
+          <div class="description">
+            Discover luxury shopping, skyscrapers, and desert adventures.
+          </div>
+
+          <button class="add-btn" onclick="window.location.href='//127.0.0.1:5500/code.tripscreen.html'">
+            + Add to Trip
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

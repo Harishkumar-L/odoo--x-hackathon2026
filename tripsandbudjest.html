@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Trip Budget Screen</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #00b4db,white);
+    }
+
+    header {
+      background: #0083b0;
+      color: white;
+      padding: 8px;
+      text-align: center;
+      border-radius: 10px;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .summary {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .summary h2 {
+      color:green;
+    }
+
+    .cards {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      width: 220px;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 20px #00b4db;
+    }
+
+    .card h3 {
+      color: #0083b0;
+    }
+
+    .chart-box {
+      background:transparent;
+      backdrop-filter: blur(10px);
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .bar {
+      margin: 15px 0;
+    }
+
+    .bar span {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .progress {
+      background: #ddd;
+      border-radius: 20px;
+      overflow: hidden;
+      
+    }
+
+    .progress div {
+        border-radius: 10px;
+      height: 22px;
+      background:orange;
+      color: white;
+      text-align: center;
+      line-height: 22px;
+    }
+
+    .alert {
+      margin-top: 25px;
+      padding: 15px;
+      background: #ffe0e0;
+      color: #b00020;
+      border-left: 6px solid red;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h2>Trip Budget & Cost Breakdown</h2>
+  </header>
+
+  <div class="container">
+
+    <div class="summary">
+      <h2>Total Estimated Cost: ₹25,000</h2>
+      <p>Average Cost Per Day: ₹5,000</p>
+      <p>Trip Duration: 5 Days</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Transport</h3>
+        <p>Estimated Cost: ₹8,000</p>
+      </div>
+
+      <div class="card">
+        <h3>Stay</h3>
+        <p>Estimated Cost: ₹9,000</p>
+      </div>
+
+      <div class="card">
+        <h3>Activities</h3>
+        <p>Estimated Cost: ₹4,000</p>
+      </div>
+
+      <div class="card">
+        <h3>Meals</h3>
+        <p>Estimated Cost: ₹4,000</p>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <h2>Budget Bar Chart</h2>
+
+      <div class="bar">
+        <span>Transport</span>
+        <div class="progress">
+          <div style="width: 80%;">₹8,000</div>
+        </div>
+      </div>
+
+      <div class="bar">
+        <span>Stay</span>
+        <div class="progress">
+          <div style="width: 90%;">₹9,000</div>
+        </div>
+      </div>
+
+      <div class="bar">
+        <span>Activities</span>
+        <div class="progress">
+          <div style="width: 40%;">₹4,000</div>
+        </div>
+      </div>
+
+      <div class="bar">
+        <span>Meals</span>
+        <div class="progress">
+          <div style="width: 40%;">₹4,000</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <h2>Simple Pie Chart</h2>
+
+      <div style="
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: conic-gradient(
+          #1ab000 0% 32%,
+          #00db00 32% 68%,
+          #90ef98 68% 84%,
+          #cdf8ca 84% 100%
+        );
+        margin: auto;
+      "></div>
+
+      <p style="text-align:center;">
+        Transport 32% | Stay 36% | Activities 16% | Meals 16%
+      </p>
+    </div>
+
+    <div class="alert">
+      Alert: Day 3 expenses are over the planned budget!
+    </div>
+
+  </div>
+</body>
+</html>
